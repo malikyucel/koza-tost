@@ -15,11 +15,17 @@
   button { margin-top: 16px; padding: 12px 18px; font-size: 16px; border: 0; border-radius: 8px; background: #d62828; color: #fff; cursor: pointer; }
   .hint { font-size: 13px; color: #666; margin-top: 6px; }
   .card {
-    width: 9cm; margin: 0 auto; background: #fff; border: 2px dashed #d62828; border-radius: 16px;
-    padding: 20px; text-align: center;
+    width: 9cm; margin: 0 auto; background: #fff; border: 2px solid #000;
+    text-align: center; overflow: hidden;
   }
-  .card h2 { margin: 0; color: #d62828; }
-  .card p { margin: 6px 0 14px; }
+  .card h2 {
+    margin: 0; background: #FFC72C; color: #000; padding: 14px 10px;
+    font-family: "Arial Narrow", Impact, sans-serif; font-size: 30px; font-weight: 800;
+  }
+  .card p { margin: 14px 0 10px; font-size: 17px; }
+  .card .small { margin-bottom: 14px; }
+  .panel button:first-of-type { background: #000; }
+  @media print { .card h2 { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
   #qr { display: inline-block; padding: 8px; background: #fff; }
   #qr img, #qr canvas { width: 6cm !important; height: 6cm !important; }
   .small { font-size: 12px; color: #666; margin-top: 10px; word-break: break-all; }
@@ -42,7 +48,7 @@
 
   <div class="card">
     <h2 id="title"></h2>
-    <p>📱 Menümüzü görmek için okutun</p>
+    <p>Menü için kameranla okut</p>
     <div id="qr"></div>
     <div class="small" id="link"></div>
   </div>
