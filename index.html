@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d62828">
+<title>Menü</title>
+<style>
+  :root {
+    --red: #d62828;
+    --red-dark: #a61e1e;
+    --yellow: #fcbf49;
+    --bg: #fff8f0;
+    --card: #ffffff;
+    --text: #1f1a17;
+    --muted: #7a6f68;
+    --line: #f0e4d8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+
+  header {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: #fff;
+    padding: 28px 20px 22px;
+    text-align: center;
+  }
+  header h1 { margin: 0; font-size: 28px; letter-spacing: .5px; }
+  header p { margin: 6px 0 0; opacity: .9; }
+  .info { margin-top: 12px; font-size: 13px; opacity: .85; line-height: 1.6; }
+  .info a { color: #fff; }
+
+  .sticky {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0 8px;
+  }
+  .search {
+    margin: 0 16px 10px;
+    display: flex; align-items: center; gap: 8px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 0 12px;
+  }
+  .search input {
+    flex: 1; border: 0; outline: 0; padding: 11px 0; font-size: 16px; background: transparent;
+  }
+  .tabs {
+    display: flex; gap: 8px; overflow-x: auto; padding: 0 16px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--line); background: #fff; color: var(--text);
+    padding: 8px 14px; border-radius: 999px; font-size: 14px; cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+  section { padding: 18px 16px 4px; scroll-margin-top: 120px; }
+  section h2 { font-size: 20px; margin: 0 0 12px; }
+
+  .item {
+    display: flex; gap: 14px; align-items: center;
+    background: var(--card); border-radius: 14px; padding: 12px;
+    margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  }
+  .thumb {
+    flex: 0 0 72px; height: 72px; border-radius: 12px;
+    background: #fff1e0; display: grid; place-items: center; font-size: 38px;
+    overflow: hidden;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .body { flex: 1; min-width: 0; }
+  .name { font-weight: 650; font-size: 16px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    background: var(--yellow); color: #5a3b00;
+  }
+  .desc { color: var(--muted); font-size: 13px; margin-top: 3px; line-height: 1.4; }
+  .price { font-weight: 700; color: var(--red); font-size: 17px; white-space: nowrap; }
+  .item.soldout { opacity: .5; }
+  .item.soldout .price { color: var(--muted); font-size: 13px; }
+
+  .empty { text-align: center; color: var(--muted); padding: 40px 20px; display: none; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px 16px 40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="shopName"></h1>
+    <p id="shopSlogan"></p>
+    <div class="info" id="shopInfo"></div>
+  </header>
+
+  <div class="sticky">
+    <label class="search">
+      <span aria-hidden="true">🔎</span>
+      <input id="search" type="search" placeholder="Menüde ara..." autocomplete="off">
+    </label>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+
+  <main id="menu"></main>
+  <div class="empty" id="empty">Aradığın ürün bulunamadı.</div>
+
+  <footer>Fiyatlara KDV dahildir. Alerjen bilgisi için lütfen personelimize danışın.</footer>
+</div>
+
+<script src="menu.js"></script>
+<script>
+  const shop = window.SHOP, menu = window.MENU;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const money = n => n.toLocaleString("tr-TR") + " " + shop.currency;
+
+  document.title = shop.name + " · Menü";
+  document.getElementById("shopName").textContent = shop.name;
+  document.getElementById("shopSlogan").textContent = shop.slogan;
+  document.getElementById("shopInfo").innerHTML =
+    `🕒 ${esc(shop.hours)}<br>📍 ${esc(shop.address)}<br>📞 <a href="tel:${esc(shop.phone.replace(/\s/g, ""))}">${esc(shop.phone)}</a>`;
+
+  const tabs = document.getElementById("tabs");
+  const main = document.getElementById("menu");
+
+  menu.forEach((cat, i) => {
+    const id = "cat-" + i;
+    tabs.insertAdjacentHTML("beforeend",
+      `<button class="tab" data-target="${id}">${cat.icon || ""} ${esc(cat.category)}</button>`);
+
+    const items = cat.items.map(it => {
+      const sold = it.available === false;
+      const thumb = it.img ? `<img src="${esc(it.img)}" alt="" loading="lazy">` : esc(it.emoji || "🍽️");
+      return `
+        <div class="item ${sold ? "soldout" : ""}" data-search="${esc((it.name + " " + (it.desc || "")).toLocaleLowerCase("tr-TR"))}">
+          <div class="thumb">${thumb}</div>
+          <div class="body">
+            <div class="name">${esc(it.name)} ${it.badge ? `<span class="badge">${esc(it.badge)}</span>` : ""}</div>
+            ${it.desc ? `<div class="desc">${esc(it.desc)}</div>` : ""}
+          </div>
+          <div class="price">${sold ? "Tükendi" : money(it.price)}</div>
+        </div>`;
+    }).join("");
+
+    main.insertAdjacentHTML("beforeend", `<section id="${id}"><h2>${cat.icon || ""} ${esc(cat.category)}</h2>${items}</section>`);
+  });
+
+  // Sekmeye tıklayınca ilgili kategoriye kaydır
+  tabs.addEventListener("click", e => {
+    const btn = e.target.closest(".tab");
+    if (btn) document.getElementById(btn.dataset.target).scrollIntoView({ behavior: "smooth" });
+  });
+
+  // Kaydırırken aktif sekmeyi işaretle
+  const setActive = id => {
+    tabs.querySelectorAll(".tab").forEach(t => {
+      const on = t.dataset.target === id;
+      t.classList.toggle("active", on);
+      if (on) t.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    });
+  };
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) setActive(en.target.id); });
+  }, { rootMargin: "-130px 0px -60% 0px" });
+  main.querySelectorAll("section").forEach(s => observer.observe(s));
+  setActive("cat-0");
+
+  // Arama
+  document.getElementById("search").addEventListener("input", e => {
+    const q = e.target.value.trim().toLocaleLowerCase("tr-TR");
+    let total = 0;
+    main.querySelectorAll("section").forEach(sec => {
+      let shown = 0;
+      sec.querySelectorAll(".item").forEach(it => {
+        const ok = !q || it.dataset.search.includes(q);
+        it.style.display = ok ? "" : "none";
+        if (ok) shown++;
+      });
+      sec.style.display = shown ? "" : "none";
+      total += shown;
+    });
+    document.getElementById("empty").style.display = total ? "none" : "block";
+  });
+</script>
+</body>
+</html>
