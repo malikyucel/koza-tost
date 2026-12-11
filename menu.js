@@ -1,72 +1,64 @@
 // =====================================================================
 //  MENÜ VERİSİ — Sadece bu dosyayı düzenleyerek menüyü değiştirebilirsin.
+//
+//  DİKKAT: Aşağıdaki ürünler ve fiyatlar ÖRNEKTİR. Koza Tost'un gerçek
+//  ürünleri belli olunca bunların yerine yazılacak.
+//
 //  - Fiyatı değiştirmek için "price" sayısını değiştir.
-//  - Ürün bittiyse  available: false  yaz (fiyatın üstü çizilir, "bitti" yazar).
-//  - "note" isteğe bağlı: ürün adının yanında küçük not, örn. "en çok satan".
-//  - "img" isteğe bağlı: images/ klasörüne koyduğun fotoğrafın yolu, örn. "images/burger.jpg".
-//    Fotoğraf yoksa hiçbir şey gösterilmez, sorun değil.
+//    Fiyat henüz belli değilse price satırını hiç yazma; ürün fiyatsız görünür.
+//  - Ürün bittiyse  available: false  yaz (fiyatın üstü çizilir, "bugün yok" yazar).
+//  - "desc" isteğe bağlı: ürünün içeriği.
+//  - "img" isteğe bağlı: images/ klasörüne koyduğun fotoğrafın yolu, örn. "images/kasarli.jpg".
 // =====================================================================
 
 window.SHOP = {
-  name: "Lezzet Durağı",
-  phone: "0555 555 55 55",
-  hours: "Her gün 11:00 – 02:00",
-  address: "Örnek Mah. Lezzet Sk. No:1",
+  name: "Koza Tost",
+  logo: "images/logo.png",
   currency: "₺"
 };
 
+// Kampanyalar menünün en üstünde ayrı bir kutuda görünür.
+// Kampanya yoksa listeyi boş bırak:  window.CAMPAIGNS = [];
+window.CAMPAIGNS = [
+  { name: "Tost + Çay", desc: "Herhangi bir tost ve bir çay", price: 150 }
+];
+
 window.MENU = [
   {
-    category: "Burgerler",
+    category: "Tostlar",
     items: [
-      { name: "Klasik Burger", desc: "120 g dana köfte, marul, domates, turşu, özel sos", price: 220 },
-      { name: "Cheeseburger", desc: "120 g dana köfte, çedar, karamelize soğan", price: 245 },
-      { name: "Double Burger", desc: "2 × 120 g dana köfte, çift çedar, turşu", price: 310 },
-      { name: "Tavuk Burger", desc: "Çıtır tavuk göğsü, lahana salatası, ranch sos", price: 195 },
-      { name: "Acılı Burger", desc: "Jalapeño, acı sos, biber turşusu", price: 235 }
-    ]
-  },
-  {
-    category: "Dürüm ve Döner",
-    items: [
-      { name: "Tavuk Dürüm", desc: "Lavaşta tavuk döner, patates, turşu", price: 160 },
-      { name: "Et Dürüm", desc: "Lavaşta et döner, soğan, domates", price: 210, note: "en çok satan" },
-      { name: "Tavuk Döner Porsiyon", desc: "Pilav, patates ve salatayla", price: 230 },
-      { name: "İskender", desc: "Pide üstünde et döner, tereyağı, yoğurt", price: 290 }
+      { name: "Kaşarlı Tost", desc: "Bol kaşar", price: 120 },
+      { name: "Sucuklu Kaşarlı Tost", desc: "Sucuk, kaşar", price: 150 },
+      { name: "Karışık Tost", desc: "Sucuk, salam, kaşar, domates", price: 165 },
+      { name: "Ayvalık Tostu", desc: "Sucuk, salam, kaşar, turşu, domates, ketçap, mayonez", price: 190 },
+      { name: "Beyaz Peynirli Tost", desc: "Beyaz peynir, domates, kekik", price: 130 },
+      { name: "Kavurmalı Tost", desc: "Kavurma, kaşar", price: 220 }
     ]
   },
   {
     category: "Yanına",
     items: [
-      { name: "Patates Kızartması", desc: "Orta boy", price: 75 },
-      { name: "Soğan Halkası", desc: "8 adet", price: 85 },
-      { name: "Tavuk Nugget", desc: "6 adet, ballı hardal sosla", price: 110 },
-      { name: "Çıtır Kanat", desc: "6 adet, barbekü sosla", price: 140 }
+      { name: "Patates Kızartması", price: 75 },
+      { name: "Turşu Tabağı", price: 40 }
     ]
   },
   {
-    category: "Menüler",
+    category: "Sıcak İçecekler",
     items: [
-      { name: "Burger Menü", desc: "Klasik Burger, patates, kutu içecek", price: 295 },
-      { name: "Dürüm Menü", desc: "Tavuk Dürüm, patates, ayran", price: 225 },
-      { name: "Çocuk Menü", desc: "Mini burger, küçük patates, meyve suyu", price: 180 }
+      { name: "Çay", price: 20 },
+      { name: "Türk Kahvesi", price: 60 },
+      { name: "Filtre Kahve", price: 80 }
     ]
   },
   {
-    category: "İçecekler",
+    category: "Soğuk İçecekler",
     items: [
+      { name: "Ayran", price: 35 },
+      { name: "Limonata", desc: "Ev yapımı", price: 60 },
+      { name: "Soğuk Kahve", price: 95 },
       { name: "Kola", desc: "33 cl", price: 50 },
-      { name: "Ayran", desc: "30 cl", price: 35 },
-      { name: "Su", desc: "50 cl", price: 15 },
-      { name: "Limonata", desc: "Kendimiz yapıyoruz, 40 cl", price: 60 },
-      { name: "Milkshake", desc: "Çikolata, çilek ya da vanilya", price: 95, available: false }
-    ]
-  },
-  {
-    category: "Tatlı",
-    items: [
-      { name: "Sufle", desc: "Sıcak servis", price: 90 },
-      { name: "Fırın Sütlaç", price: 70 }
+      { name: "Su", price: 15 },
+      { name: "Taze Portakal Suyu", price: 90, available: false }
     ]
   }
 ];

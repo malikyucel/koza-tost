@@ -3,178 +3,211 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFC72C">
+<meta name="theme-color" content="#2F4A3A">
 <title>Menü</title>
+<link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* Renkler: tabela sarısı, kâğıt beyazı, siyah mürekkep */
+  /* Renkler: logodaki bordo, dükkândaki yeşil çini, beton ve kâğıt */
   :root {
-    --sign: #FFC72C;
-    --paper: #FFFFFF;
-    --ink: #000000;
-    --grey: #5C5C5C;
-    --red: #C8102E;
-    --narrow: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
-    --body: "Barlow", system-ui, "Segoe UI", sans-serif;
+    --bordo: #6B2324;
+    --cini: #2F4A3A;
+    --beton: #E4E2DF;
+    --kagit: #FFFFFF;
+    --yazi: #3A3533;
+    --soluk: #8A8480;
+    --serif: "Gloock", Georgia, "Times New Roman", serif;
+    --sans: "Figtree", system-ui, "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--body);
+    background: var(--beton);
+    color: var(--yazi);
+    font-family: var(--sans);
     font-size: 16px;
     line-height: 1.45;
   }
-  .wrap { max-width: 560px; margin: 0 auto; }
+  .wrap { max-width: 560px; margin: 0 auto; background: var(--kagit); min-height: 100vh; }
 
-  /* Tabela: sayfadaki tek iddialı öğe */
-  .sign {
-    background: var(--sign);
-    padding: 28px 20px 18px;
+  /* Yeşil çini duvar: dükkândaki tezgâh arkası. Metro fayans gibi kaydırmalı sıralar. */
+  .duvar {
+    position: relative;
+    height: 150px;
+    background-color: var(--cini);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='%2324392D'%3E%3Crect width='56' height='2'/%3E%3Crect y='28' width='56' height='2'/%3E%3Crect width='2' height='28'/%3E%3Crect x='28' y='28' width='2' height='28'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.06'%3E%3Crect x='3' y='3' width='50' height='4'/%3E%3Crect x='31' y='31' width='22' height='4'/%3E%3Crect x='3' y='31' width='22' height='4'/%3E%3C/g%3E%3C/svg%3E");
   }
-  .sign h1 {
-    margin: 0;
-    font-family: var(--narrow);
-    font-weight: 800;
-    font-size: clamp(48px, 15vw, 76px);
-    line-height: .9;
-    letter-spacing: -.5px;
-  }
-  .sign .info { margin: 14px 0 0; font-size: 15px; }
-  .sign .info p { margin: 0; }
-  .sign a { color: var(--ink); font-weight: 500; }
 
-  /* Kategori çubuğu: düz yazı, aktif olanın altı çizili */
+  /* Logo tavandan sarkıyor */
+  .ip {
+    position: absolute; left: 50%; top: 0;
+    width: 2px; height: 70px; margin-left: -1px;
+    background: #C9A47E;
+  }
+  .logo {
+    position: absolute; left: 50%; top: 66px;
+    width: 148px; height: 148px; margin-left: -74px;
+    border-radius: 50%;
+    background: var(--kagit);
+    box-shadow: 0 0 0 6px var(--kagit);
+  }
+  .logo img { width: 100%; height: 100%; display: block; }
+  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  .bosluk { height: 86px; }
+
+  /* Kategori çubuğu */
   nav {
     position: sticky; top: 0; z-index: 5;
-    background: var(--paper);
-    border-bottom: 2px solid var(--ink);
+    background: var(--kagit);
+    border-bottom: 1px solid var(--beton);
     display: flex; gap: 22px;
     overflow-x: auto; scrollbar-width: none;
-    padding: 0 20px;
+    padding: 0 22px;
   }
   nav::-webkit-scrollbar { display: none; }
   nav a {
     flex: 0 0 auto;
-    font-family: var(--narrow);
-    font-weight: 600;
-    font-size: 19px;
-    color: var(--ink);
+    color: var(--yazi);
     text-decoration: none;
-    padding: 12px 0 9px;
-    border-bottom: 4px solid transparent;
+    font-weight: 500;
+    font-size: 15px;
+    padding: 13px 0 10px;
+    border-bottom: 3px solid transparent;
   }
-  nav a.active { border-bottom-color: var(--sign); }
-  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  nav a.active { color: var(--bordo); border-bottom-color: var(--bordo); }
+  a:focus-visible { outline: 2px solid var(--bordo); outline-offset: 3px; }
 
-  section { padding: 26px 20px 6px; scroll-margin-top: 50px; }
-  section h2 {
-    margin: 0 0 6px;
-    font-family: var(--narrow);
-    font-weight: 800;
-    font-size: 32px;
-    line-height: 1.1;
+  section { padding: 30px 22px 4px; scroll-margin-top: 48px; }
+  h2 {
+    margin: 0 0 4px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.15;
+    color: var(--bordo);
   }
 
-  .item { padding: 12px 0; }
-  .item + .item { border-top: 1px solid #E2E2E2; }
-  .row { display: flex; align-items: baseline; gap: 8px; }
-  .name { font-weight: 500; font-size: 17px; }
-  .dots { flex: 1; border-bottom: 2px dotted #B5B5B5; transform: translateY(-4px); min-width: 16px; }
-  .price {
-    font-family: var(--narrow);
-    font-weight: 800;
-    font-size: 21px;
-    white-space: nowrap;
-  }
-  .note { color: var(--red); font-size: 14px; margin-left: 6px; }
-  .desc { margin: 2px 0 0; color: var(--grey); font-size: 14.5px; max-width: 46ch; }
-  .photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-top: 10px; display: block; }
+  .item { padding: 13px 0; }
+  .item + .item { border-top: 1px solid var(--beton); }
+  .row { display: flex; align-items: baseline; gap: 10px; }
+  .name { font-weight: 600; font-size: 17px; color: #262222; }
+  .dots { flex: 1; border-bottom: 1px dashed #C9C5C1; transform: translateY(-5px); min-width: 14px; }
+  .price { font-weight: 600; font-size: 17px; color: var(--bordo); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .desc { margin: 3px 0 0; color: var(--soluk); font-size: 14.5px; max-width: 44ch; }
+  .note { color: var(--bordo); margin-left: 6px; }
+  .photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-top: 10px; display: block; border-radius: 4px; }
+  .item.out .name, .item.out .desc { color: #B3AEAA; }
+  .item.out .price { color: #B3AEAA; text-decoration: line-through; }
 
-  .item.out .name, .item.out .desc { color: #9A9A9A; }
-  .item.out .price { text-decoration: line-through; color: #9A9A9A; }
-  .item.out .note { color: var(--red); }
+  /* Kampanya: beton zemin üstünde ayrı bir pano */
+  .kampanya {
+    margin: 28px 22px 0;
+    background: var(--beton);
+    padding: 16px 18px 6px;
+    border-left: 4px solid var(--bordo);
+  }
+  .kampanya h2 { font-size: 24px; }
+  .kampanya .item + .item { border-top-color: #D2CFCB; }
 
   footer {
-    margin-top: 30px;
-    padding: 20px 20px 44px;
-    border-top: 2px solid var(--ink);
-    color: var(--grey);
-    font-size: 14px;
+    margin-top: 34px;
+    padding: 26px 22px 48px;
+    background: var(--cini);
+    color: #DCE5DF;
+    font-size: 15px;
+    text-align: center;
   }
   footer p { margin: 0 0 4px; }
+  footer .buyuk { font-family: var(--serif); font-size: 22px; color: #fff; margin-bottom: 8px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="sign">
+  <header class="duvar">
+    <span class="ip" aria-hidden="true"></span>
+    <div class="logo"><img id="logo" alt=""></div>
     <h1 id="shopName"></h1>
-    <div class="info" id="shopInfo"></div>
   </header>
+  <div class="bosluk"></div>
 
   <nav id="tabs" aria-label="Kategoriler"></nav>
 
+  <div id="kampanya"></div>
   <main id="menu"></main>
 
   <footer>
+    <p class="buyuk">Siparişinizi garsonumuza söyleyin.</p>
     <p>Fiyatlara KDV dahildir.</p>
-    <p>Alerjiniz varsa siparişten önce bize söyleyin.</p>
+    <p>Alerjiniz varsa lütfen sipariş verirken belirtin.</p>
   </footer>
 </div>
 
 <script src="menu.js"></script>
 <script>
-  const shop = window.SHOP, menu = window.MENU;
+  const shop = window.SHOP, menu = window.MENU, campaigns = window.CAMPAIGNS || [];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const money = n => n.toLocaleString("tr-TR") + " " + shop.currency;
 
   document.title = shop.name + " Menü";
   document.getElementById("shopName").textContent = shop.name;
-  document.getElementById("shopInfo").innerHTML =
-    `<p>${esc(shop.hours)}</p><p>${esc(shop.address)}</p>` +
-    `<p><a href="tel:${esc(shop.phone.replace(/\s/g, ""))}">${esc(shop.phone)}</a></p>`;
+  const logo = document.getElementById("logo");
+  logo.src = shop.logo;
+  logo.alt = shop.name + " logosu";
+
+  const itemHtml = it => {
+    const out = it.available === false;
+    const hasPrice = typeof it.price === "number";
+    return `
+      <div class="item${out ? " out" : ""}">
+        <div class="row">
+          <span class="name">${esc(it.name)}</span>
+          ${hasPrice ? `<span class="dots"></span><span class="price">${money(it.price)}</span>` : ""}
+        </div>
+        ${it.desc || out ? `<p class="desc">${esc(it.desc || "")}${out ? `<span class="note">bugün yok</span>` : ""}</p>` : ""}
+        ${it.img ? `<img class="photo" src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy">` : ""}
+      </div>`;
+  };
+
+  if (campaigns.length) {
+    document.getElementById("kampanya").innerHTML =
+      `<div class="kampanya"><h2>Kampanya</h2>${campaigns.map(itemHtml).join("")}</div>`;
+  }
 
   const tabs = document.getElementById("tabs");
   const main = document.getElementById("menu");
-
   menu.forEach((cat, i) => {
     const id = "k" + i;
     tabs.insertAdjacentHTML("beforeend", `<a href="#${id}" data-id="${id}">${esc(cat.category)}</a>`);
-
-    const items = cat.items.map(it => {
-      const out = it.available === false;
-      return `
-        <div class="item${out ? " out" : ""}">
-          <div class="row">
-            <span class="name">${esc(it.name)}</span>
-            <span class="dots"></span>
-            <span class="price">${money(it.price)}</span>
-          </div>
-          ${it.desc || it.note || out ? `<p class="desc">${esc(it.desc || "")}${
-            out ? `<span class="note">bugün bitti</span>` : it.note ? `<span class="note">${esc(it.note)}</span>` : ""}</p>` : ""}
-          ${it.img ? `<img class="photo" src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy">` : ""}
-        </div>`;
-    }).join("");
-
-    main.insertAdjacentHTML("beforeend", `<section id="${id}"><h2>${esc(cat.category)}</h2>${items}</section>`);
+    main.insertAdjacentHTML("beforeend",
+      `<section id="${id}"><h2>${esc(cat.category)}</h2>${cat.items.map(itemHtml).join("")}</section>`);
   });
 
   // Ekranda hangi kategori varsa üst çubukta onu işaretle
-  const mark = id => tabs.querySelectorAll("a").forEach(a => {
-    const on = a.dataset.id === id;
-    a.classList.toggle("active", on);
-    if (on) tabs.scrollTo({ left: a.offsetLeft - 20, behavior: "smooth" });
-  });
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) mark(e.target.id); });
-  }, { rootMargin: "-60px 0px -65% 0px" });
-  main.querySelectorAll("section").forEach(s => io.observe(s));
-  mark("k0");
+  let current = null;
+  const mark = id => {
+    if (id === current) return;
+    current = id;
+    tabs.querySelectorAll("a").forEach(a => {
+      const on = a.dataset.id === id;
+      a.classList.toggle("active", on);
+      if (on) tabs.scrollTo({ left: a.offsetLeft - 22, behavior: "smooth" });
+    });
+  };
+  const sections = [...main.querySelectorAll("section")];
+  const update = () => {
+    // Sayfanın en altına gelindiyse son kategori seçili olsun
+    const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    let id = sections[0].id;
+    for (const s of sections) if (s.getBoundingClientRect().top <= 90) id = s.id;
+    mark(atBottom ? sections[sections.length - 1].id : id);
+  };
+  addEventListener("scroll", update, { passive: true });
+  update();
 </script>
 </body>
 </html>
